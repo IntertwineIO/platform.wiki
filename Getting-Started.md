@@ -1,6 +1,3 @@
-Mac
-===
-
 # Mac
 
 ## Homebrew
