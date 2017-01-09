@@ -1,4 +1,7 @@
+This guide details how the python console can be used with Intertwine.
+
 # Setup
+
 From the python console (python or ipython):
 
     from alchy import Manager
@@ -33,7 +36,7 @@ There are several ways to obtain instances. All require the model class. For exa
 
         Problem['homelessness']
 
-All of the above have a return value that looks like #3. This is because all Intertwine models are given a default repr() by Trackable such that an instance's repr resolves to the instance when evaluated:
+All of the above have a return value that looks like #3. This is because all Intertwine models have a default repr() (via the Trackable metaclass) such that an instance's repr resolves to the instance when evaluated:
 
     from intertwine.communities.models import Community
     from intertwine.geos.models import Geo
@@ -46,3 +49,17 @@ All of the above have a return value that looks like #3. This is because all Int
     assert(eval(repr(p1)) == p1)
     assert(eval(repr(g1)) == g1)
     assert(eval(repr(c1)) == c1)
+
+# Inspecting Instances
+
+All Intertwine models have a default str method (via the Jsonable mixin) that enables inspection by printing the instance. Continuing from the example above, the following commands inspect the respective instances:
+
+    print(p1)
+    print(g1)
+    print(c1)
+
+The inspection utilizes the fields() method, which nets out all SQLAlchemy properties, relationships, and synonyms, and then adds any Python property and JsonProperty fields and customizations.
+
+# JSON
+
+It's no coincidence that the default str method is provided by the Jsonable mixin, as the latter uses the same logic to provide a default jsonify() method to every model.
