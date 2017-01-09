@@ -33,12 +33,16 @@ There are several ways to obtain instances. All require the model class. For exa
 
         Problem['homelessness']
 
-All models are given a default repr() method by Trackable based on approach #3 such that an instance's repr resolves to the instance when evaluated:
+All of the above have a return value that looks like #3. This is because all Intertwine models are given a default repr() by Trackable such that an instance's repr resolves to the instance when evaluated:
 
     from intertwine.communities.models import Community
     from intertwine.geos.models import Geo
     from intertwine.problems.models import Problem
 
     p1 = Problem['homelessness']
-    austin = Geo['us/tx/austin']
-    co1 = Community[(p1, None, austin)]
+    g1 = Geo['us/tx/austin']
+    c1 = Community[(Problem['homelessness'], None, Geo['us/tx/austin'])]
+
+    assert(eval(repr(p1)) == p1)
+    assert(eval(repr(g1)) == g1)
+    assert(eval(repr(c1)) == c1)
