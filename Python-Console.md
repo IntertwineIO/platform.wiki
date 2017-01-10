@@ -58,8 +58,8 @@ All Intertwine models have a default str method (via the Jsonable mixin) that en
     print(g1)
     print(c1)
 
-The inspection utilizes the fields() method, which nets out all SQLAlchemy properties, relationships, and synonyms, and then adds any Python property and JsonProperty fields and customizations.
+The inspection utilizes the fields() method, which nets out all SQLAlchemy properties, relationships, and synonyms, and then adds any Python property and JsonProperty fields. In general, related object references are designated via their reprs. In some cases, however, related objects have been included as nested structures by utilizing a JsonProperty. JsonProperties can also be used to hide fields or customize how properties are displayed.
 
 # JSON
 
-It's no coincidence that the default str method is provided by the Jsonable mixin, as the latter uses the same logic to provide a default jsonify() method to every model.
+It's no coincidence that the default str method is provided by the Jsonable mixin, as the same logic is used to provide a default jsonify() method for every model.
