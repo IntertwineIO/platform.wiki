@@ -39,7 +39,7 @@ There are several ways to obtain instances. All require the model class. For the
 
         Problem['homelessness']
 
-# Default __repr__
+# Instance Representations (__repr__)
 
 The return value for all the above methods looks like #3. This is because all Intertwine models have a default repr() (via the Trackable metaclass) such that an instance's repr resolves to the instance when evaluated:
 
@@ -55,7 +55,7 @@ The return value for all the above methods looks like #3. This is because all In
     assert(eval(repr(g1)) == g1)
     assert(eval(repr(c1)) == c1)
 
-# Inspecting Instances
+# Inspecting Instances (__str__)
 
 All Intertwine models have a default str method (via the Jsonable mixin) that enables inspection by printing the instance. Continuing from the example above, the following commands inspect the respective instances:
 
@@ -65,6 +65,6 @@ All Intertwine models have a default str method (via the Jsonable mixin) that en
 
 The inspection utilizes the fields() method, which nets out all SQLAlchemy properties, relationships, and synonyms, and then adds any Python property and JsonProperty fields. In general, related object references are designated via their reprs. In some cases, however, related objects have been included as nested structures by utilizing a JsonProperty. JsonProperties can also be used to hide fields or customize how properties are displayed.
 
-# JSON
+# JSON Representations (jsonify)
 
 It's no coincidence that the default str method is provided by the Jsonable mixin, as the same logic is used to provide a default jsonify() method for every model.
