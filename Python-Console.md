@@ -39,7 +39,9 @@ There are several ways to obtain instances. All require the model class. For the
 
         Problem['homelessness']
 
-All of the above have a return value that looks like #3. This is because all Intertwine models have a default repr() (via the Trackable metaclass) such that an instance's repr resolves to the instance when evaluated:
+# Default __repr__
+
+The return value for all the above methods looks like #3. This is because all Intertwine models have a default repr() (via the Trackable metaclass) such that an instance's repr resolves to the instance when evaluated:
 
     from intertwine.communities.models import Community
     from intertwine.geos.models import Geo
