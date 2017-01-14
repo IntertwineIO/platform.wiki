@@ -23,7 +23,8 @@ From the python console (python or ipython):
 
 # Obtaining Instances
 
-There are several ways to obtain instances. All require the model class. For example:
+There are several ways to obtain instances. All require the model class. For the examples below, import Problem:
+
     from intertwine.problems.models import Problem
 
 1. Typical SQLAlchemy approach to obtain instance from database:
