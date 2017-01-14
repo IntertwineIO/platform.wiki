@@ -16,6 +16,8 @@ From the python console (python or ipython):
     db.create_all()
     session = db.session
     extend_declarative_base(IntertwineModel, session=session)
+
+    # The steps below are now optional
     Trackable.register_existing(session)  # This loads the whole db and can take 30s or longer
     Trackable.clear_updates()
 
@@ -32,7 +34,7 @@ There are several ways to obtain instances. All require the model class. For exa
 
         Problem.query.filter_by(human_id='homelessness').first()
 
-1. Intertwine's Trackable metaclass approach - for any instances previously loaded from database, e.g. via Trackable.register_existing(session):
+1. Intertwine's Trackable metaclass approach to first check the registry and only load an instance from the database on a registry miss:
 
         Problem['homelessness']
 
