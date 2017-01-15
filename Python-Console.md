@@ -67,4 +67,4 @@ The inspection utilizes the fields() method, which nets out all SQLAlchemy prope
 
 # JSON Representations (jsonify)
 
-It's no coincidence that the default str method is provided by the Jsonable mixin, as the same logic is used to provide a default jsonify() method for every model.
+It's no coincidence that the default str() method is provided by the Jsonable mixin, as the same logic is used to provide a default jsonify() method for every model.
