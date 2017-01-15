@@ -39,7 +39,7 @@ There are several ways to obtain instances. All require the model class. For the
 
         Problem['homelessness']
 
-# Instance Representations (\__repr__)
+# Instance Representations (\_\_repr__)
 
 The return value for all the above methods looks like #3. This is because all Intertwine models have a default repr() (via the Trackable metaclass) such that an instance's repr resolves to the instance when evaluated:
 
@@ -55,7 +55,7 @@ The return value for all the above methods looks like #3. This is because all In
     assert(eval(repr(g1)) == g1)
     assert(eval(repr(c1)) == c1)
 
-# Inspecting Instances (__str__)
+# Inspecting Instances (\_\_str__)
 
 All Intertwine models have a default str() method via the Jsonable mixin that enables inspection by printing the instance. Continuing from the example above, the following commands inspect the respective instances:
 
