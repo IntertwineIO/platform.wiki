@@ -17,10 +17,6 @@ From the python console (python or ipython):
     session = db.session
     extend_declarative_base(IntertwineModel, session=session)
 
-    # The steps below are now optional
-    Trackable.register_existing(session)  # This loads the whole db and can take 30s or longer
-    Trackable.clear_updates()
-
 # Obtaining Instances
 
 There are several ways to obtain instances. All require the model class. For the examples below, import Problem:
