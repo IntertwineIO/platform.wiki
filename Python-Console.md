@@ -19,7 +19,7 @@ From the python console (python or ipython):
 
 # Obtaining Instances
 
-There are several ways to obtain instances. All require the model class. For the examples below, import Problem:
+There are several ways to obtain instances. All require a model class. For the examples below, import Problem:
 
     from intertwine.problems.models import Problem
 
