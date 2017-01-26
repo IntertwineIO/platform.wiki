@@ -47,9 +47,9 @@ The return value for all the above methods looks like #3. This is because all In
     g1 = Geo['us/tx/austin']
     c1 = Community[(Problem['homelessness'], None, Geo['us/tx/austin'])]
 
-    assert(eval(repr(p1)) == p1)
-    assert(eval(repr(g1)) == g1)
-    assert(eval(repr(c1)) == c1)
+    assert(eval(repr(p1)) is p1)
+    assert(eval(repr(g1)) is g1)
+    assert(eval(repr(c1)) is c1)
 
 # Inspecting Instances (\_\_str__)
 
