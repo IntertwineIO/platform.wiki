@@ -8,9 +8,7 @@ From the python console (python or ipython):
     from alchy.model import extend_declarative_base
 
     from config import DevConfig
-    from data.data_process import decode
     from intertwine import IntertwineModel
-    from intertwine.trackable import Trackable
 
     db = Manager(Model=IntertwineModel, config=DevConfig)
     db.create_all()
